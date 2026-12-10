@@ -1,7 +1,7 @@
 services:
   executor:
     container_name: executor
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/executor:8.3.0@sha256:c5582ed867766ac08fc339354c600d04aa84a58dc0ef639f2b0ed7c31cd91a67'
+    image: 'index.docker.io/sourcegraph/executor:8.3.0@sha256:c5582ed867766ac08fc339354c600d04aa84a58dc0ef639f2b0ed7c31cd91a67'
     cpus: 1
     mem_limit: '4g'
     # Run as root (required for docker daemon control)
