@@ -53,6 +53,11 @@
     - searcher-0:6060
 - labels:
     nodename: "sourcegraph-docker-compose-host"
+    job: blobstore
+  targets:
+    - blobstore:6060
+- labels:
+    nodename: "sourcegraph-docker-compose-host"
     job: pgsql
   targets:
     - pgsql-exporter:9187
