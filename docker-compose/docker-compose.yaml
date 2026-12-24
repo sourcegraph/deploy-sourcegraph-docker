@@ -12,7 +12,7 @@ services:
   # for this container will need to be updated to reflect the new connection information.
   migrator:
     container_name: migrator
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/migrator:8.3.2510@sha256:43229438d6d619b36e95873080aa87f2b3b52591c8bfc49e9ff56ff26f56850a'
+    image: 'index.docker.io/sourcegraph/migrator:8.3.2510@sha256:43229438d6d619b36e95873080aa87f2b3b52591c8bfc49e9ff56ff26f56850a'
     cpus: 0.5
     mem_limit: '500m'
     security_opt:
@@ -71,7 +71,7 @@ services:
   # https://caddyserver.com/docs/caddyfile
   caddy:
     container_name: caddy
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/caddy:8.3.2510@sha256:97cbd5daed092704b0e02376e9a18492b34e449db1771f089a75c71d72b8ea28'
+    image: 'index.docker.io/sourcegraph/caddy:8.3.2510@sha256:97cbd5daed092704b0e02376e9a18492b34e449db1771f089a75c71d72b8ea28'
     cpus: 4
     mem_limit: '4g'
     security_opt:
@@ -128,7 +128,7 @@ services:
   # service.
   sourcegraph-frontend-0:
     container_name: sourcegraph-frontend-0
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/frontend:8.3.2510@sha256:70f8572cb9a990ab2873a82bd2b985ec5b9b026cc6b378d5eafa3ab47492a4ef'
+    image: 'index.docker.io/sourcegraph/frontend:8.3.2510@sha256:70f8572cb9a990ab2873a82bd2b985ec5b9b026cc6b378d5eafa3ab47492a4ef'
     cpus: 4
     mem_limit: '8g'
     security_opt:
@@ -182,7 +182,7 @@ services:
   #
   sourcegraph-frontend-internal:
     container_name: sourcegraph-frontend-internal
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/frontend:8.3.2510@sha256:70f8572cb9a990ab2873a82bd2b985ec5b9b026cc6b378d5eafa3ab47492a4ef'
+    image: 'index.docker.io/sourcegraph/frontend:8.3.2510@sha256:70f8572cb9a990ab2873a82bd2b985ec5b9b026cc6b378d5eafa3ab47492a4ef'
     cpus: 4
     mem_limit: '8g'
     security_opt:
@@ -229,7 +229,7 @@ services:
   #
   gitserver-0:
     container_name: gitserver-0
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/gitserver:8.3.2510@sha256:93999c52da47cf058979aea649f3cd2d4f64383671464990eab8e2ba15e3dc35'
+    image: 'index.docker.io/sourcegraph/gitserver:8.3.2510@sha256:93999c52da47cf058979aea649f3cd2d4f64383671464990eab8e2ba15e3dc35'
     cpus: 4
     mem_limit: '8g'
     security_opt:
@@ -256,7 +256,7 @@ services:
   #
   zoekt-indexserver-0:
     container_name: zoekt-indexserver-0
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/search-indexer:8.3.2510@sha256:ecb0adaf6e3e7b98d4f72474cb560baa27540c5a4d2cece9d835c57a14a7027f'
+    image: 'index.docker.io/sourcegraph/search-indexer:8.3.2510@sha256:ecb0adaf6e3e7b98d4f72474cb560baa27540c5a4d2cece9d835c57a14a7027f'
     cpus: 8
     mem_limit: '16g'
     security_opt:
@@ -282,7 +282,7 @@ services:
   #
   zoekt-webserver-0:
     container_name: zoekt-webserver-0
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/indexed-searcher:8.3.2510@sha256:1b176a057d9ec0566ec0cfcf9aa21ddc5ab45732e639da9833a1bc2fe890a2f5'
+    image: 'index.docker.io/sourcegraph/indexed-searcher:8.3.2510@sha256:1b176a057d9ec0566ec0cfcf9aa21ddc5ab45732e639da9833a1bc2fe890a2f5'
     cpus: 8
     mem_limit: '50g'
     security_opt:
@@ -312,7 +312,7 @@ services:
   #
   searcher-0:
     container_name: searcher-0
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/searcher:8.3.2510@sha256:de33533b85c499362f125a514cb286ca2d4036c9650d9211f752825e68d016c8'
+    image: 'index.docker.io/sourcegraph/searcher:8.3.2510@sha256:de33533b85c499362f125a514cb286ca2d4036c9650d9211f752825e68d016c8'
     cpus: 2
     mem_limit: '2g'
     security_opt:
@@ -340,7 +340,7 @@ services:
   #
   precise-code-intel-worker:
     container_name: precise-code-intel-worker
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/precise-code-intel-worker:8.3.2510@sha256:484383bc0ff8bc3ce406cec2b3ae6a8a43b253de44a150f3664aef636b24c08f'
+    image: 'index.docker.io/sourcegraph/precise-code-intel-worker:8.3.2510@sha256:484383bc0ff8bc3ce406cec2b3ae6a8a43b253de44a150f3664aef636b24c08f'
     cpus: 2
     mem_limit: '4g'
     security_opt:
@@ -368,7 +368,7 @@ services:
   #
   worker:
     container_name: worker
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/worker:8.3.2510@sha256:3cfa68ebd3d58cf651b20974f3f5d82acc9cd3d2545c4cfb92ff532d1ca390b6'
+    image: 'index.docker.io/sourcegraph/worker:8.3.2510@sha256:3cfa68ebd3d58cf651b20974f3f5d82acc9cd3d2545c4cfb92ff532d1ca390b6'
     cpus: 4
     mem_limit: '4g'
     security_opt:
@@ -395,7 +395,7 @@ services:
   #
   syntactic-code-intel-worker:
     container_name: syntactic-code-intel-worker
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/syntactic-code-intel-worker:8.3.2510@sha256:db9079c8b8b4050f7421a70d6bcab56c1fa33e7687e18992916a183fa4ac2840'
+    image: 'index.docker.io/sourcegraph/syntactic-code-intel-worker:8.3.2510@sha256:db9079c8b8b4050f7421a70d6bcab56c1fa33e7687e18992916a183fa4ac2840'
     cpus: 2
     mem_limit: '4g'
     security_opt:
@@ -423,7 +423,7 @@ services:
   #
   syntect-server:
     container_name: syntect-server
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/syntax-highlighter:8.3.2510@sha256:41fe76855c9c4b535ae1d9189124acead2acbc609caf0f285c95843e28f59c5c'
+    image: 'index.docker.io/sourcegraph/syntax-highlighter:8.3.2510@sha256:41fe76855c9c4b535ae1d9189124acead2acbc609caf0f285c95843e28f59c5c'
     cpus: 4
     mem_limit: '6g'
     security_opt:
@@ -448,7 +448,7 @@ services:
   #
   prometheus:
     container_name: prometheus
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/prometheus:8.3.2510@sha256:d8a855e049f97a8d573ea87f724e92d3cd0fb09256c3142c5427ab6bd96371c7'
+    image: 'index.docker.io/sourcegraph/prometheus:8.3.2510@sha256:d8a855e049f97a8d573ea87f724e92d3cd0fb09256c3142c5427ab6bd96371c7'
     cpus: 4
     mem_limit: '8g'
     security_opt:
@@ -477,7 +477,7 @@ services:
   # 'GF_SERVER_ROOT_URL='https://grafana.example.com'
   grafana:
     container_name: grafana
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/grafana:8.3.2510@sha256:b1ae3e86f0dd126161fa21ac700e522f410395f9943a436a94ed89677c03e534'
+    image: 'index.docker.io/sourcegraph/grafana:8.3.2510@sha256:b1ae3e86f0dd126161fa21ac700e522f410395f9943a436a94ed89677c03e534'
     cpus: 1
     mem_limit: '1g'
     security_opt:
@@ -498,7 +498,7 @@ services:
   #
   cadvisor:
     container_name: cadvisor
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/cadvisor:8.3.2510@sha256:466c8678125a224b913a70a775613f5a80b5e7b7fe0651c49a222bbf76669e1b'
+    image: 'index.docker.io/sourcegraph/cadvisor:8.3.2510@sha256:466c8678125a224b913a70a775613f5a80b5e7b7fe0651c49a222bbf76669e1b'
     cpus: 1
     mem_limit: '1g'
     security_opt:
@@ -533,7 +533,7 @@ services:
   #
   node-exporter:
     container_name: node-exporter
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/node-exporter:8.3.2510@sha256:23cb64c1434d045d13ad14e191d12bbda9ef5837c4a8205bfd2bf35996abb122'
+    image: 'index.docker.io/sourcegraph/node-exporter:8.3.2510@sha256:23cb64c1434d045d13ad14e191d12bbda9ef5837c4a8205bfd2bf35996abb122'
     cpus: .5
     mem_limit: '1g'
     security_opt:
@@ -564,7 +564,7 @@ services:
   #
   pgsql:
     container_name: pgsql
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/postgresql-16:8.3.2510@sha256:e607cac17f814a873cc5178420f913f22f05f76aab7dc94dfafce3644317a460'
+    image: 'index.docker.io/sourcegraph/postgresql-16:8.3.2510@sha256:e607cac17f814a873cc5178420f913f22f05f76aab7dc94dfafce3644317a460'
     cpus: 4
     mem_limit: '4g'
     security_opt:
@@ -594,7 +594,7 @@ services:
   # for this container will need to be updated to reflect the new connection information.
   pgsql-exporter:
     container_name: pgsql-exporter
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/postgres_exporter:8.3.2510@sha256:cf060302cefe169afdffb8a7afc96264e0a82b19119f2283608ed0947589cd35'
+    image: 'index.docker.io/sourcegraph/postgres_exporter:8.3.2510@sha256:cf060302cefe169afdffb8a7afc96264e0a82b19119f2283608ed0947589cd35'
     cpus: 0.1
     mem_limit: '50m'
     security_opt:
@@ -615,7 +615,7 @@ services:
   #
   codeintel-db:
     container_name: codeintel-db
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/postgresql-16:8.3.2510@sha256:e607cac17f814a873cc5178420f913f22f05f76aab7dc94dfafce3644317a460'
+    image: 'index.docker.io/sourcegraph/postgresql-16:8.3.2510@sha256:e607cac17f814a873cc5178420f913f22f05f76aab7dc94dfafce3644317a460'
     cpus: 4
     mem_limit: '4g'
     security_opt:
@@ -645,7 +645,7 @@ services:
   # for this container will need to be updated to reflect the new connection information.
   codeintel-db-exporter:
     container_name: codeintel-db-exporter
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/postgres_exporter:8.3.2510@sha256:cf060302cefe169afdffb8a7afc96264e0a82b19119f2283608ed0947589cd35'
+    image: 'index.docker.io/sourcegraph/postgres_exporter:8.3.2510@sha256:cf060302cefe169afdffb8a7afc96264e0a82b19119f2283608ed0947589cd35'
     cpus: 0.1
     mem_limit: '50m'
     security_opt:
@@ -666,7 +666,7 @@ services:
   #
   codeinsights-db:
     container_name: codeinsights-db
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/postgresql-16-codeinsights:8.3.2510@sha256:45031faf7352313edf000ef49de0f1f315c9540d77f7510ac38be12ae74bfb42'
+    image: 'index.docker.io/sourcegraph/postgresql-16-codeinsights:8.3.2510@sha256:45031faf7352313edf000ef49de0f1f315c9540d77f7510ac38be12ae74bfb42'
     cpus: 4
     mem_limit: '2g'
     security_opt:
@@ -701,7 +701,7 @@ services:
   # for this container will need to be updated to reflect the new connection information.
   codeinsights-db-exporter:
     container_name: codeinsights-db-exporter
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/postgres_exporter:8.3.2510@sha256:cf060302cefe169afdffb8a7afc96264e0a82b19119f2283608ed0947589cd35'
+    image: 'index.docker.io/sourcegraph/postgres_exporter:8.3.2510@sha256:cf060302cefe169afdffb8a7afc96264e0a82b19119f2283608ed0947589cd35'
     cpus: 0.1
     mem_limit: '50m'
     security_opt:
@@ -722,7 +722,7 @@ services:
   #
   blobstore:
     container_name: blobstore
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/blobstore:8.3.2510@sha256:e2b5aa2706846592a187d8a8206382609cd9b41df70fcbf301b255fbc638cc44'
+    image: 'index.docker.io/sourcegraph/blobstore:8.3.2510@sha256:e2b5aa2706846592a187d8a8206382609cd9b41df70fcbf301b255fbc638cc44'
     cpus: 1
     mem_limit: '1g'
     security_opt:
@@ -749,7 +749,7 @@ services:
   #
   redis-cache:
     container_name: redis-cache
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/redis-cache:8.3.2510@sha256:2f0bd5fa28b5930a96a21e22a1f121a6df93a20f9228431a959855db6e956601'
+    image: 'index.docker.io/sourcegraph/redis-cache:8.3.2510@sha256:2f0bd5fa28b5930a96a21e22a1f121a6df93a20f9228431a959855db6e956601'
     cpus: 1
     mem_limit: '7g'
     security_opt:
@@ -767,7 +767,7 @@ services:
   #
   redis-store:
     container_name: redis-store
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/redis-store:8.3.2510@sha256:e9bd7380b306a13dda41fc906fa6d6cccdd493a5d4a7e6032dc3a44520a28c19'
+    image: 'index.docker.io/sourcegraph/redis-store:8.3.2510@sha256:e9bd7380b306a13dda41fc906fa6d6cccdd493a5d4a7e6032dc3a44520a28c19'
     cpus: 1
     mem_limit: '7g'
     security_opt:
@@ -784,7 +784,7 @@ services:
   # Ports exposed to the public internet: none
   otel-collector:
     container_name: otel-collector
-    image: 'us-docker.pkg.dev/sourcegraph-images/internal/opentelemetry-collector:8.3.2510@sha256:1238476f98708853852740a538a15907952af29f9f52411a5b81b25f3a28ed35'
+    image: 'index.docker.io/sourcegraph/opentelemetry-collector:8.3.2510@sha256:1238476f98708853852740a538a15907952af29f9f52411a5b81b25f3a28ed35'
     cpus: 1
     mem_limit: '1g'
     security_opt:
