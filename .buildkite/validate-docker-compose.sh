@@ -8,17 +8,8 @@ docker-compose -f docker-compose.yaml config -q
 
 # Jaeger has no authentication and traces can hold sensitive data, so the
 # Jaeger override file may publish ports only on the loopback interface of the
-# host.
-awk '
-  /^[[:space:]]*ports:/ { in_ports = 1; next }
-  in_ports && /^[[:space:]]*#/ { next }
-  in_ports && /^[[:space:]]*- / {
-    if ($0 !~ /- .127\.0\.0\.1:/) {
-      print "jaeger/docker-compose.yaml must publish ports on 127.0.0.1 only:" $0
-      failed = 1
-    }
-    next
-  }
-  { in_ports = 0 }
-  END { exit failed }
-' jaeger/docker-compose.yaml
+# host. A published port is a list entry such as '127.0.0.1:16686:16686'.
+if grep -E "^ +- '[0-9.:]+'" jaeger/docker-compose.yaml | grep -v "'127\.0\.0\.1:"; then
+  echo "jaeger/docker-compose.yaml must publish the ports above on 127.0.0.1 only"
+  exit 1
+fi
